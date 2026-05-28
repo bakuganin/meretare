@@ -1,0 +1,6 @@
+{
+  "name": "Meretare - Панорамный Ресторан",
+  "description": "Сайт панорамного ресторана европейской кухни Meretare на пляже Нарва-Йыэсуу с уютным камином и видом на Финский залив.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;700&family=Marck+Script&family=Pacifico&family=Ruslan+Display&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Mr Lonely";
+  src: url("../Mr_Lonely.otf") format("opentype");
+  font-display: swap;
+}
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-handwritten: "Pacifico", "Marck Script", "Caveat", cursive;
+  --font-mr-lonely: "Mr Lonely", "Pacifico", "Marck Script", cursive;
+  --font-ruslan: "Ruslan Display", cursive;
+  
+  /* IN COLOR BALANCE Palette Definitions */
+  --color-teal-deep: #0d6f7a;
+  --color-teal-dark: #083d44;
+  --color-sea-muted: #709fa5;
+  --color-sea-light: #e2eff1;
+  --color-sand-cream: #f4eae1;
+  --color-sand-pale: #faf6f1;
+  --color-rose-sand: #decbbf;
+  --color-rose-light: #f7f2ee;
+  --color-earth-grey: #bbaea8;
+  --color-earth-dark: #7a6e69;
+
+  /* Redefine old legacy variables so existing text highlights fallback perfectly */
+  --color-gold-50: #faf6f1;
+  --color-gold-100: #f4eae1;
+  --color-gold-205: #f1ebd9;
+  --color-gold-300: #decbbf;
+  --color-gold-400: #cca87a;
+  --color-gold-500: #bbaea8;
+  --color-gold-600: #a2895d;
+  --color-gold-700: #7a6e69;
+}
+
+body {
+  background-color: #faf6f1;
+  color: #083d44;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.hero-title-glow {
+  color: #fff7d6;
+  -webkit-text-stroke: 0.7px rgba(8, 61, 68, 0.58);
+  text-shadow:
+    0 2px 2px rgba(5, 34, 38, 0.82),
+    0 8px 24px rgba(5, 34, 38, 0.78),
+    0 0 14px rgba(255, 246, 211, 0.82),
+    0 0 34px rgba(255, 219, 126, 0.5);
+}
+
+.brand-lockup {
+  width: 126px;
+}
+
+.brand-wordmark {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  color: #fff7d6;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-shadow: 0 1px 7px rgba(8, 61, 68, 0.55);
+}
+
+.brand-subtitle {
+  width: 100%;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.265em;
+  line-height: 1.15;
+  text-align: left;
+  text-align-last: auto;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .brand-lockup {
+    width: 132px;
+  }
+
+  .brand-wordmark {
+    font-size: 24px;
+  }
+
+  .brand-subtitle {
+    font-size: 7.35px;
+  }
+}
+
+@media (min-width: 768px) {
+  .brand-lockup {
+    width: 138px;
+  }
+
+  .brand-wordmark {
+    font-size: 25px;
+  }
+
+  .brand-subtitle {
+    font-size: 7.7px;
+  }
+}
+
+.loader-curtain-panel {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0) 34%),
+    linear-gradient(180deg, #fffdfa 0%, #f8f5ef 45%, #eee8df 100%);
+  box-shadow: inset 0 -32px 90px rgba(187, 174, 168, 0.1);
+  will-change: transform;
+}
+
+.loader-curtain-left {
+  clip-path: polygon(0 0, 100% 0, 100% 8%, 100% 18%, 100% 31%, 100% 44%, 100% 57%, 100% 71%, 100% 86%, 100% 100%, 0 100%);
+}
+
+.loader-curtain-right {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 86%, 0 71%, 0 57%, 0 44%, 0 31%, 0 18%, 0 8%);
+}
+
+.loader-curtain-folds {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.86) 0 18px,
+      rgba(212, 218, 216, 0.28) 28px,
+      rgba(255, 255, 255, 0.92) 44px,
+      rgba(177, 190, 190, 0.18) 58px,
+      rgba(255, 255, 255, 0.78) 76px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.5));
+  filter: blur(0.35px);
+  opacity: 0.72;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 93%, transparent 100%);
+}
+
+.loader-curtain-center-softener {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 253, 249, 0) 0%,
+      rgba(255, 253, 249, 0.72) 32%,
+      rgba(255, 253, 249, 0.96) 50%,
+      rgba(255, 253, 249, 0.72) 68%,
+      rgba(255, 253, 249, 0) 100%
+    );
+  filter: blur(4px);
+}
+
+.loader-curtain-hem {
+  display: none;
+}
+
+/* Custom Scrollbar styled elegantly to match the sand and ocean theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #faf6f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #decbbf;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bbaea8;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+}
+
+@utility torn-paper {
+  clip-path: polygon(
+    0% 8px, 3% 2px, 6% 9px, 9% 3px, 12% 8px, 15% 1px, 18% 7px, 21% 3px, 24% 8px, 27% 2px, 30% 7px, 33% 4px, 36% 8px, 39% 2px, 42% 7px, 45% 3px, 48% 9px, 51% 3px, 54% 7px, 57% 2px, 60% 8px, 63% 4px, 66% 7px, 69% 2px, 72% 9px, 75% 3px, 78% 7px, 81% 2px, 84% 9px, 87% 3px, 90% 7px, 93% 2px, 96% 8px, 100% 3px,
+    calc(100% - 2px) 15%, calc(100% - 6px) 30%, calc(100% - 2px) 45%, calc(100% - 5px) 60%, calc(100% - 2px) 75%, calc(100% - 6px) 90%,
+    100% calc(100% - 8px), 97% calc(100% - 3px), 94% calc(100% - 9px), 91% calc(100% - 4px), 88% calc(100% - 8px), 85% calc(100% - 2px), 82% calc(100% - 7px), 79% calc(100% - 3px), 76% calc(100% - 8px), 73% calc(100% - 2px), 70% calc(100% - 7px), 67% calc(100% - 4px), 64% calc(100% - 8px), 61% calc(100% - 2px), 58% calc(100% - 7px), 55% calc(100% - 3px), 52% calc(100% - 8px), 49% calc(100% - 3px), 46% calc(100% - 7px), 43% calc(100% - 2px), 40% calc(100% - 8px), 37% calc(100% - 4px), 34% calc(100% - 7px), 31% calc(100% - 2px), 28% calc(100% - 8px), 25% calc(100% - 3px), 22% calc(100% - 7px), 19% calc(100% - 2px), 16% calc(100% - 8px), 13% calc(100% - 3px), 10% calc(100% - 7px), 7% calc(100% - 2px), 4% calc(100% - 8px), 0% calc(100% - 4px),
+    2px 90%, 6px 75%, 2px 60%, 5px 45%, 2px 30%, 6px 15%
+  );
+}
